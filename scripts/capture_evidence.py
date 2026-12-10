@@ -60,6 +60,8 @@ def shot(name, expected):
     print("Captured", name, flush=True)
 
 
+# Connected Android tests uninstall the APK when they finish.
+adb("install", "-r", "app/build/outputs/apk/debug/app-debug.apk")
 adb("logcat", "-c")
 adb("shell", "am", "force-stop", PACKAGE)
 adb("shell", "am", "start", "-W", "-n", PACKAGE + "/.MainActivity")
