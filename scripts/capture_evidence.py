@@ -31,8 +31,8 @@ def wait_text(text):
 
 
 def swipe(up=True):
-    match = re.findall(r"(\d+)x(\d+)", adb("shell", "wm", "size"))[-1]
-    w, h = map(int, match)
+    root_node = next(tree().iter("node"))
+    x1, y1, w, h = map(int, re.findall(r"\d+", root_node.get("bounds", "")))
     y1, y2 = (int(h * .8), int(h * .3)) if up else (int(h * .3), int(h * .8))
     adb("shell", "input", "swipe", str(w // 2), str(y1), str(w // 2), str(y2), "400")
 
