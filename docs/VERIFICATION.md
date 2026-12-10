@@ -15,6 +15,17 @@
 
 SHA-256 проверенного APK: 2c13622e97d6eb2951ceb1fea9866112da273c40c4703ba5438433cb5c7e8b3c
 
+## GitHub Actions
+
+Исходники и тесты опубликованы: https://github.com/koooovalya/kotlin-module-3
+
+Проверка коммита dabea0f19491199ab9ba3a97cace57a26767f263 завершилась успешно:
+https://github.com/koooovalya/kotlin-module-3/actions/runs/48581800108
+
+- unit-and-build: success, testDebugUnitTest и assembleDebug выполнены.
+- ui-tests: success, три UI-теста выполнены на эмуляторе Android API 35.
+- APK и отчёт UI-тестов сохранены в артефактах этой проверки.
+
 ## Что ещё нужно для полной сдачи
 
 1. Получить исходный экспорт Material Theme Builder и применить его цвета. Настройки конструктора сохранены ссылкой, но файл экспорта из облачного браузера получить не удалось. Текущая палитра задана вручную. См. THEME_SOURCE.md.
@@ -23,4 +34,4 @@ SHA-256 проверенного APK: 2c13622e97d6eb2951ceb1fea9866112da273c40c4
 4. Добавить в отчёт ссылку https://github.com/koooovalya/kotlin-module-3 и при необходимости результаты проверок GitHub Actions.
 5. Оформить отчёт с реальными скриншотами, результатами и ссылкой на репозиторий.
 
-Файл workflow подготовлен, но сам по себе не подтверждает запуск проверок на GitHub. Отчёт Word пока не создавался.
+Отчёт Word пока не создавался.
