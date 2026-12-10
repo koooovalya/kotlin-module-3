@@ -1,0 +1,1 @@
+Counter remained 5 after rotation. Gallery scrolled. Home/Details and Todo navigation checked. Task status toggled. Compact and expanded screenshots captured. Activity background/resume exercised.
