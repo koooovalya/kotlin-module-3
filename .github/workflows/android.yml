@@ -41,9 +41,16 @@ jobs:
           api-level: 35
           arch: x86_64
           profile: pixel_2
-          script: ./gradlew connectedDebugAndroidTest
+          script: |
+            ./gradlew connectedDebugAndroidTest
+            python3 scripts/capture_evidence.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: ui-test-results
           path: app/build/reports/androidTests/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: device-evidence
+          path: build/device-evidence/
