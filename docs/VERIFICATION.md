@@ -1,38 +1,39 @@
-# Результаты проверки
+# Итоговая проверка модуля 3
 
-Дата проверки: 10 декабря 2026 года.
+Дата проверки: 11 декабря 2026 года.
 
-## Подтверждено
+## Сборка и тесты
 
-- assembleDebug: успешная сборка приложения.
-- assembleDebugAndroidTest: успешная сборка тестового APK.
-- testDebugUnitTest: 2 теста, 0 ошибок, 0 пропусков. XML находится в unit-test-results.
-- Отдельная JVM-проверка тех же исходников и тестов: 2 теста пройдены.
-- lintDebug: 0 ошибок; 9 предупреждений типов GradleDependency и DataExtractionRules.
-- Три UI-теста выполнены AndroidJUnitRunner на Android API 30, x86_64: OK (3 tests), время 81.642 секунды. Полный вывод: device-verification/ui-tests.txt.
+- assembleDebug: успешная сборка приложения с исходной экспортированной темой.
+- testDebugUnitTest: 2 теста, 0 ошибок, 0 пропусков. Подтверждение: unit-test-results/TEST-com.example.todolist.TodoUseCasesTest.xml.
+- lintDebug: 0 ошибок.
+- GitHub Actions: unit-and-build и ui-tests завершились с результатом success. Все три UI-теста выполнены на Android API 35.
+- Проверка исходников коммита 6ff779ef495bc2a3994f13b26c88459fa278f207: https://github.com/koooovalya/kotlin-module-3/actions/runs/48794915110
 
-Все пять обязательных автоматических тестов пройдены. Проверены получение трёх задач, изменение статуса, отображение трёх задач, работа чекбокса и переход List → Detail → List.
+Все пять обязательных тестов пройдены: получение трёх задач, переключение статуса, отображение задач, изменение чекбокса, List → Detail → List.
 
-SHA-256 проверенного APK: 2c13622e97d6eb2951ceb1fea9866112da273c40c4703ba5438433cb5c7e8b3c
+SHA-256 готового APK: `4a9e7c11128d3c70ade38866fe7f7030e83ebe31540df684c4a5aabec0092922`.
 
-## GitHub Actions и сценарии интерфейса
+## Тема из конструктора
 
-Исходники и тесты: https://github.com/koooovalya/kotlin-module-3
+Исходный экспорт Jetpack Compose получен и сохранён без изменений в theme-export/material-theme.zip. Color.kt и Theme.kt применены в приложении; подключены локальные шрифты Montserrat и пользовательские формы. Значения цветов точно совпадают с архивом. Подробнее: THEME_SOURCE.md.
 
-Полная проверка коммита f566180123e7b351d49812c88ea653b17ee467f3 завершилась успешно:
-https://github.com/koooovalya/kotlin-module-3/actions/runs/48584588630
+## Реальные результаты интерфейса
 
-- unit-and-build: success, testDebugUnitTest и assembleDebug выполнены.
-- ui-tests: success, три UI-теста выполнены на эмуляторе Android API 35.
-- Получены и визуально проверены 11 реальных снимков Android. Исходные PNG, XML и логи находятся в device-verification.
-- Счётчик увеличен до 5 и сохранился после поворота: 02-counter-portrait.png и 03-counter-landscape.png.
-- Галерея прокручена от первых до последних карточек: 04-gallery.png и 05-gallery-scrolled.png.
-- Подтверждены Home → Details, List → Detail → List, изменение статуса и светлая/тёмная темы.
-- Compact показывает список; Expanded — список и детали рядом: 06-todo-list.png и 09-expanded-layout.png.
-- lifecycle.txt содержит реальные onCreate/onStart/onResume, пересоздание при поворотах и onPause/onStop/onStart/onResume при открытии системных настроек и возврате.
-- Сценарий воспроизводится файлом scripts/capture_evidence.py после UI-тестов. Отчёт и снимки публикуются артефактами workflow.
+После применения экспорта повторно получены 11 снимков Android, XML и lifecycle.txt в device-verification.
 
-## Что ещё нужно для полной сдачи
+- 01-home: главный экран.
+- 02-counter-portrait и 03-counter-landscape: счётчик равен 5 до и после поворота.
+- 04-gallery и 05-gallery-scrolled: начало и конец прокручиваемого списка карточек.
+- 06-todo-list: три задачи в компактном окне.
+- 07-todo-detail и 11-todo-completed: подробности и изменение статуса.
+- 08-dark-theme: тёмная тема.
+- 09-expanded-layout: список и подробности рядом в широком окне.
+- 10-about: экран Details.
+- lifecycle.txt: запуск, пересоздание при поворотах, переход к системным настройкам и возврат.
 
-1. Получить исходный экспорт Material Theme Builder и применить его цвета. Настройки конструктора сохранены ссылкой, но файл экспорта из облачного браузера получить не удалось. Текущая палитра задана вручную. См. THEME_SOURCE.md.
-2. После применения исходного экспорта обновить подтверждающие снимки и завершить отчёт. Основа отчёта с кодом и текущими реальными результатами подготовлена.
+Сценарии воспроизводятся scripts/capture_evidence.py. Результаты тестов, APK и снимки также сохранены в артефактах указанной проверки GitHub Actions.
+
+## Материалы для сдачи
+
+Исходники, ресурсы, исходный экспорт, тесты, снимки и логи опубликованы: https://github.com/koooovalya/kotlin-module-3 . Отчёт включает восемь заданий, код, реальные результаты и титульный лист из предоставленного образца с номером модуля 3.
